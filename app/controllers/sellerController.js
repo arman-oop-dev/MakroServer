@@ -160,7 +160,6 @@ export const updateAds = async (req, res) => {
       "location",
       "quantity",
       "image",
-      "terms_condition",
     ];
 
     const updates = {};
@@ -204,4 +203,3 @@ export const updateAds = async (req, res) => {
     });
   }
 };
-

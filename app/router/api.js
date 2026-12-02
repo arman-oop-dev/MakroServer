@@ -8,7 +8,7 @@ import SellerAuthVerify from "../middleware/SellerMiddleware.js";
 const router = express.Router();
 
 // admin api's
-router.get("/ads/:adminID", AdminAuthVerify, adminController.getPendingAds);
+router.get("/ads/:adminID", AdminAuthVerify, adminController.getAllAdsByUser);
 
 router.patch(
   "/:adminID/ads/:adsID/status",
@@ -24,11 +24,9 @@ router.get(
   sellerController.getAdsPostByUser,
 );
 
-router.patch("/updateAds/:id", SellerAuthVerify, sellerController.updateAds)
+router.patch("/updateAds/:id", SellerAuthVerify, sellerController.updateAds);
 
 // buyer api's
 router.get("/ads", buyerController.getAllAds);
 
-
 export default router;
-

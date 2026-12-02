@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 import AdsPost from "../models/adsModel.js";
 import "../models/userModel.js";
 
-export const getPendingAds = async (req, res) => {
+export const getAllAdsByUser = async (req, res) => {
   try {
     const adminID = req.params.adminID;
     const authAdminID = req.user?.id ?? req.user?.sub;
@@ -22,7 +22,7 @@ export const getPendingAds = async (req, res) => {
       });
     }
 
-    const data = await AdsPost.find({ status: "pending" })
+    const data = await AdsPost.find({})
       .populate("sellerID", "name email image")
       .sort({ createdAt: -1 })
       .lean();
